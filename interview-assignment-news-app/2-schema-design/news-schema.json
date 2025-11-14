@@ -1,0 +1,81 @@
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "News Article Schema",
+  "description": "Schema for storing and managing news articles",
+  "type": "object",
+  "properties": {
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "content", "publishedAt"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the article"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Main headline of the news article"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Brief description or excerpt of the article"
+          },
+          "content": {
+            "type": "string",
+            "description": "Full article content in plain text or HTML"
+          },
+          "author": {
+            "type": "string",
+            "description": "Article author or reporter name"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp of publication"
+          },
+          "source": {
+            "type": "string",
+            "description": "News source or organization name"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the original article"
+          },
+          "urlToImage": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to the featured image"
+          },
+          "category": {
+            "type": "string",
+            "enum": ["general", "technology", "sports", "business", "entertainment", "health", "science"],
+            "description": "Article categorization for filtering"
+          },
+          "readTime": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Estimated reading time in minutes"
+          },
+          "isBookmarked": {
+            "type": "boolean",
+            "description": "User-specific bookmark status"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keywords or tags for better searchability"
+          }
+        }
+      }
+    }
+  }
+}
