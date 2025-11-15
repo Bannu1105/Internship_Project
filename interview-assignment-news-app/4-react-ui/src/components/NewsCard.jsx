@@ -3,15 +3,22 @@ import { format } from 'date-fns';
 import { BookmarkIcon as BookmarkIconOutline } from '@heroicons/react/24/outline';
 import { BookmarkIcon as BookmarkIconSolid } from '@heroicons/react/24/solid';
 
-const NewsCard = ({ item, isBookmarked, onBookmark, darkMode }) => {
+const NewsCard = ({ item, isBookmarked, onBookmark, darkMode, onOpen }) => {
   const handleBookmarkClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
     onBookmark(item.id);
   };
 
+  const handleCardClick = () => {
+    if (onOpen) onOpen();
+  };
+
   return (
     <div 
+      onClick={handleCardClick}
+      role="button"
+      tabIndex={0}
       className={`rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl ${
         darkMode 
           ? 'bg-gray-800 hover:bg-gray-750 border border-gray-700' 
@@ -80,6 +87,7 @@ const NewsCard = ({ item, isBookmarked, onBookmark, darkMode }) => {
             href={item.url} 
             target="_blank" 
             rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className={`text-sm font-medium ${
               darkMode 
                 ? 'text-blue-400 hover:text-blue-300' 

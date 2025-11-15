@@ -1,9 +1,24 @@
 // src/components/NewsList.jsx
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import NewsCard from './NewsCard';
 
-const NewsList = ({ news, darkMode }) => {
-  const [bookmarked, setBookmarked] = useState({});
+const NewsList = ({ news, darkMode, onOpenArticle }) => {
+  const [bookmarked, setBookmarked] = useState(() => {
+    try {
+      const raw = localStorage.getItem('bookmarks');
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('bookmarks', JSON.stringify(bookmarked));
+    } catch (e) {
+      // ignore localStorage errors
+    }
+  }, [bookmarked]);
 
   const handleBookmark = (id) => {
     setBookmarked(prev => ({
@@ -20,6 +35,7 @@ const NewsList = ({ news, darkMode }) => {
           item={item} 
           isBookmarked={!!bookmarked[item.id]}
           onBookmark={handleBookmark}
+          onOpen={() => onOpenArticle && onOpenArticle(item)}
           darkMode={darkMode}
         />
       ))}

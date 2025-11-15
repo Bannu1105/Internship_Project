@@ -1,0 +1,92 @@
+[
+  {
+    "id": "TC_NA_001",
+    "description": "Verify that the news list loads on app start",
+    "steps": ["Open the News Application", "Wait for the API/dummy data to load"],
+    "expectedResult": "News list displays with title, image, and time"
+  },
+  {
+    "id": "TC_NA_002",
+    "description": "Check if loading indicator appears",
+    "steps": ["Open the app", "Observe UI while data is fetching"],
+    "expectedResult": "Loader is shown until articles appear"
+  },
+  {
+    "id": "TC_NA_003",
+    "description": "View full news article details",
+    "steps": ["Click on any news item in the list"],
+    "expectedResult": "Detail page/modal opens with full content"
+  },
+  {
+    "id": "TC_NA_004",
+    "description": "Check back navigation functionality",
+    "steps": ["Open a news detail page", "Press the back button/close icon"],
+    "expectedResult": "User returns to news list without reloading"
+  },
+  {
+    "id": "TC_NA_005",
+    "description": "Handle empty API or no news data",
+    "steps": ["Simulate empty API response"],
+    "expectedResult": "Show 'No Articles Available' message"
+  },
+  {
+    "id": "TC_NA_006",
+    "description": "Handle network/API failure gracefully",
+    "steps": ["Turn off internet", "Open the app"],
+    "expectedResult": "Show error message and Retry button"
+  },
+  {
+    "id": "TC_NA_007",
+    "description": "Verify refresh functionality",
+    "steps": ["Swipe down or click Refresh", "Wait for reload"],
+    "expectedResult": "Updated news list appears"
+  },
+  {
+    "id": "TC_NA_008",
+    "description": "Filter articles by category",
+    "steps": ["Select a category from filters"],
+    "expectedResult": "Only articles from the selected category are shown"
+  },
+  {
+    "id": "TC_NA_009",
+    "description": "Image load fallback",
+    "steps": ["Simulate broken image URL", "Open list and detail views"],
+    "expectedResult": "Placeholder image displayed; layout not broken"
+  },
+  {
+    "id": "TC_NA_010",
+    "description": "Date/timezone display",
+    "steps": ["Open an article with known UTC timestamp"],
+    "expectedResult": "Timestamp converted to user's local timezone and formatted"
+  },
+  {
+    "id": "TC_NA_011",
+    "description": "Search functionality",
+    "steps": ["Enter keyword in search box and submit"],
+    "expectedResult": "List filtered to matching articles or 'No results' message"
+  },
+  {
+    "id": "TC_NA_012",
+    "description": "Pagination / infinite scroll",
+    "steps": ["Scroll to bottom or click 'Load more'"],
+    "expectedResult": "More articles load and append without duplication"
+  },
+  {
+    "id": "TC_NA_013",
+    "description": "Share article (copy link / native share)",
+    "steps": ["Click share icon", "Choose copy link or native share"],
+    "expectedResult": "Link copied or share dialog opens"
+  },
+  {
+    "id": "TC_NA_014",
+    "description": "Accessibility: keyboard navigation",
+    "steps": ["Tab through the list", "Open with Enter, close with Esc"],
+    "expectedResult": "Keyboard navigation works and focus states are visible"
+  },
+  {
+    "id": "TC_NA_015",
+    "description": "Large payload performance",
+    "steps": ["Simulate API returning 500+ items"],
+    "expectedResult": "App remains responsive; rendering handled (virtualized or paginated)"
+  }
+]

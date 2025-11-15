@@ -14,6 +14,7 @@ function App() {
   const [category, setCategory] = useState('all');
   const [darkMode, setDarkMode] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedArticle, setSelectedArticle] = useState(null);
 
   useEffect(() => {
     // Simulate API call
@@ -81,7 +82,7 @@ function App() {
           darkMode={darkMode}
         />
 
-        {isLoading ? (
+          {isLoading ? (
           <div className="flex justify-center items-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
           </div>
@@ -89,6 +90,7 @@ function App() {
           <NewsList 
             news={filteredNews} 
             darkMode={darkMode} 
+              onOpenArticle={(item) => setSelectedArticle(item)}
           />
         )}
 
@@ -99,6 +101,10 @@ function App() {
               Try adjusting your search or filter criteria
             </p>
           </div>
+        )}
+
+        {selectedArticle && (
+          <NewsDetail article={selectedArticle} onBack={() => setSelectedArticle(null)} />
         )}
       </div>
     </div>
